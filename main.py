@@ -71,7 +71,10 @@ def save(user, userId: str, token: str, planId: str, country: str, province: str
     text = device + signType + planId + userId + address
     headers2 = {
         'roleKey': 'student',
-        "user-agent": getUserAgent(user),
+        "user-agent": "Dart/3.7 (dart:io)",
+        "version": "v6.0",
+        "appversion": "6.0.0",
+        "device": "Android",
         "sign": getSign2(text=text),
         "authorization": token,
         "content-type": "application/json; charset=UTF-8"
@@ -87,9 +90,15 @@ def save(user, userId: str, token: str, planId: str, country: str, province: str
         "planId": planId,
         "type": signType,
         "device": device,
-        "longitude": longitude
+        "longitude": longitude,
+        "state": "NORMAL",
+        "attendanceType": "",
+        "keys": {},
+        "t": encrypt("23DbtQHR2UMbH6mJ", str(int(time.time() * 1000))),
+        "sign": getSign2(text=text),
+        "outRegisterNo": None
     }
-    url = "https://api.moguding.net:9000/attendence/clock/v2/save"
+    url = "https://api.moguding.net:9000/attendence/clock/v6/save"
     res = requests.post(url=url, headers=headers2, data=json.dumps(data))
     return res.json()["code"] == 200, res.json()["msg"]
 
