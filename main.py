@@ -188,6 +188,7 @@ def startSign(userId, token, planId, user, startType):
         print('签到成功')
     else:
         print('签到失败')
+        print('服务器返回原因：' + str(msg))
         if not startType:
             print('-------------签到完成--------------')
             return True
