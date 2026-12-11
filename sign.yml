@@ -1,0 +1,30 @@
+name: Sign
+
+on:
+  schedule:
+    - cron: "00 23 * * *"   # 上班卡（北京时间 7:00，GitHub 为 UTC 需 -8）
+    - cron: "15 03 * * *"   # 每日签到检查（北京时间 11:15）
+    - cron: "00 10 * * *"   # 下班卡（北京时间 18:00）
+    - cron: "15 15 * * *"   # 每日签到检查（北京时间 23:15）
+  watch:
+    types: [started]        # 给仓库点 Star 时触发一次（原教程的测试方式）
+  workflow_dispatch:        # 出现 "Run workflow" 手动运行按钮
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.8'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Start Sign
+        env:
+          USERS: ${{ secrets.USERS }}
+        run: python main.py
